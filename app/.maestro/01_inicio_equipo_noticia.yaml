@@ -1,0 +1,38 @@
+# 1 · Sin cuenta: inicio en español → equipo → noticia.
+# Comprueba también que la noticia de un medio externo enseña SIEMPRE su fuente y su enlace.
+appId: dev.viralsports.viralsports
+tags:
+  - lectura
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "En directo ahora"
+    timeout: 20000
+- assertVisible: "Inicio.*"
+- assertVisible: "Resultados.*"
+- assertVisible: "Elegir equipos"
+
+# Medio externo: etiqueta, atribución y botón a la nota original (ADR-002).
+- scrollUntilVisible:
+    element: "Medio externo.*"
+    direction: DOWN
+- assertVisible: ".*Fuente de la noticia: Fuente: Diario Ejemplo \\(ficticio\\).*"
+- assertVisible: "Leer en Diario Ejemplo \\(ficticio\\)"
+
+# Equipo → noticia propia.
+- tapOn: "Equipos.*"
+- tapOn: "Atlético Ribera.*"
+- extendedWaitUntil:
+    visible: "Próximos partidos"
+    timeout: 10000
+- scrollUntilVisible:
+    element: ".*El Ribera prepara el derbi con la plantilla al completo.*"
+    direction: DOWN
+- tapOn: ".*El Ribera prepara el derbi con la plantilla al completo.*"
+- extendedWaitUntil:
+    visible: "La semana de entrenamientos terminó sin novedades.*"
+    timeout: 10000
+- assertVisible: "Por EditoraRibera.*"
+- assertVisible: "Equipos relacionados"
+- assertVisible: ".*Montaña CF.*"

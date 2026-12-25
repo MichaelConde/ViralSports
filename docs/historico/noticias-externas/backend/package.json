@@ -1,0 +1,39 @@
+{
+  "name": "viralsports-noticias-externas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Módulo de noticias externas atribuidas para la API de ViralSports: fuentes, licencias, ingesta cortés y rutas REST.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "worker": "tsx src/worker-main.ts",
+    "worker:once": "tsx src/worker-main.ts --once",
+    "sources:import": "tsx src/scripts/import-sources.ts",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fastify/jwt": "^10.2.9",
+    "fast-xml-parser": "^5.12.1",
+    "fastify": "^5.12.10",
+    "he": "^2.0.0",
+    "pg": "^8.23.1",
+    "robots-parser": "^3.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/he": "^1.2.3",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

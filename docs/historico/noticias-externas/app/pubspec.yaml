@@ -1,0 +1,26 @@
+# Dependencias que necesita el módulo de noticias externas. Si la app ya existe, añade solo
+# las que falten a su pubspec.yaml.
+name: viralsports
+description: App de noticias deportivas (módulo de noticias externas atribuidas).
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  http: ^1.2.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  generate: true
+  uses-material-design: true

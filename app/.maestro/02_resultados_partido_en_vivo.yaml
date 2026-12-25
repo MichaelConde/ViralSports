@@ -1,0 +1,33 @@
+# 2 · Resultados → partido → el marcador cambia solo (SSE) cuando el ensayo lo modifica.
+# El «ensayo» es scripts/marcador_ensayo.js: entra como editora por la API y suma un gol al Ribera
+# mientras la app está en la pantalla de partido. La app no recarga: lo recibe por el canal en directo.
+appId: dev.viralsports.viralsports
+tags:
+  - directo
+env:
+  API_ORIGIN: ${API_ORIGIN || 'http://localhost:3000'}
+  SEED_PASSWORD: ${SEED_PASSWORD || 'demo-viralsports-2026'}
+---
+- launchApp:
+    clearState: true
+- tapOn: "Resultados.*"
+- extendedWaitUntil:
+    visible: "Liga Ficticia"
+    timeout: 15000
+- assertVisible: "Hoy"
+
+# La fila del partido se anuncia entera: "Atlético Ribera 1, Montaña CF 0. En directo, Min. 58".
+- tapOn: "Atlético Ribera \\d+, Montaña CF \\d+\\. En directo.*"
+- extendedWaitUntil:
+    visible: ".*Actualización en directo.*"
+    timeout: 15000
+
+- runScript:
+    file: scripts/marcador_ensayo.js
+    env:
+      API_ORIGIN: ${API_ORIGIN}
+      SEED_PASSWORD: ${SEED_PASSWORD}
+- extendedWaitUntil:
+    visible: ${output.marcador}
+    timeout: 10000
+- assertVisible: ".*Actualización en directo.*"

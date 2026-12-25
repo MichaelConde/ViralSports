@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "bbc-sport",
+    "name": "BBC Sport",
+    "homepageUrl": "https://www.bbc.com/sport",
+    "kind": "feed",
+    "endpointUrl": "https://feeds.bbci.co.uk/sport/rss.xml",
+    "language": "en",
+    "contentPolicy": "snippet",
+    "maxExcerptChars": 160,
+    "imagePolicy": "none",
+    "termsUrl": null,
+    "termsReviewedAt": null,
+    "termsNotes": "EJEMPLO. Antes de activar: localiza y lee los términos de uso de los feeds de este medio, pon su URL en termsUrl y la fecha de revisión en termsReviewedAt.",
+    "attributionTemplate": "Fuente: {source}",
+    "enabled": false
+  },
+  {
+    "slug": "the-guardian-sport",
+    "name": "The Guardian",
+    "homepageUrl": "https://www.theguardian.com/sport",
+    "kind": "guardian",
+    "apiKeyEnv": "GUARDIAN_API_KEY",
+    "adapterConfig": { "section": "sport" },
+    "language": "en",
+    "contentPolicy": "snippet",
+    "maxExcerptChars": 200,
+    "imagePolicy": "none",
+    "termsUrl": null,
+    "termsReviewedAt": null,
+    "termsNotes": "EJEMPLO. API con clave gratuita para uso no comercial. Lee sus condiciones vigentes (atribución exigida, límites, si cubren texto completo e imágenes). Solo si lo cubren, sube contentPolicy a full_text con licenseName y licenseUrl.",
+    "attributionTemplate": "Fuente: {source} · {author}",
+    "minPollIntervalS": 900,
+    "enabled": false
+  }
+]

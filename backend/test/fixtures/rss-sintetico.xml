@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contenido inventado para pruebas de contrato. No procede de ningún medio real. -->
+<rss version="2.0"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Diario Ejemplo · Deportes</title>
+    <link>https://diario-ejemplo.test/deportes</link>
+    <description>Feed sintético</description>
+    <item>
+      <title>El Atlético Ribera gana el derbi en el último minuto</title>
+      <link>https://diario-ejemplo.test/deportes/ribera-derbi?utm_source=rss&amp;utm_medium=feed&amp;id=42</link>
+      <guid isPermaLink="false">de-0001</guid>
+      <pubDate>Thu, 17 Dec 2026 09:30:00 GMT</pubDate>
+      <dc:creator>Ana Ruiz</dc:creator>
+      <description><![CDATA[<p>Un gol de cabeza en el descuento dio la victoria al <b>Atlético Ribera</b> ante su vecino en un partido muy cerrado que se decidió en la última jugada.</p><script>alert('x')</script><p>El entrenador destacó el esfuerzo del equipo &amp; la afición.</p>]]></description>
+      <content:encoded><![CDATA[<p>CUERPO COMPLETO QUE NO DEBE GUARDARSE SIN LICENCIA.</p>]]></content:encoded>
+      <media:content url="https://img.diario-ejemplo.test/ribera.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Deportivo Montaña presenta a su nuevo portero</title>
+      <link>https://diario-ejemplo.test/deportes/montana-portero</link>
+      <guid>https://diario-ejemplo.test/deportes/montana-portero</guid>
+      <pubDate>Wed, 16 Dec 2026 18:00:00 GMT</pubDate>
+      <author>redaccion@diario-ejemplo.test (Luis Pérez)</author>
+      <description>El club confirmó el fichaje por dos temporadas.</description>
+      <enclosure url="https://img.diario-ejemplo.test/portero.jpg" type="image/jpeg" length="1234" />
+    </item>
+    <item>
+      <title>Crónica antigua fuera del plazo de retención</title>
+      <link>https://diario-ejemplo.test/deportes/antigua</link>
+      <guid>de-0003</guid>
+      <pubDate>Thu, 01 Oct 2026 10:00:00 GMT</pubDate>
+      <description>Esta pieza tiene más de 30 días.</description>
+    </item>
+    <item>
+      <title>Enlace a un dominio bloqueado</title>
+      <link>https://www.viralsportsnews.net/alguna-nota</link>
+      <guid>de-0004</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>No debe entrar.</description>
+    </item>
+    <item>
+      <title>Pieza sin enlace</title>
+      <guid>de-0005</guid>
+      <description>Sin link no hay forma de citar la fuente: se descarta.</description>
+    </item>
+  </channel>
+</rss>

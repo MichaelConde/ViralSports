@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "5385ea78-a9a9-4bab-b07e-c1546a3ac41c",
+      "kind": "external",
+      "contentMode": "snippet",
+      "title": "El Atlético Ribera gana el derbi en el último minuto",
+      "excerpt": "Un gol de cabeza en el descuento dio la victoria al Atlético Ribera ante su vecino en un partido muy cerrado que se…",
+      "body": null,
+      "author": "Ana Ruiz",
+      "imageUrl": null,
+      "language": "es",
+      "publishedAt": "2026-12-17T09:30:00.000Z",
+      "originalUrl": "https://diario-ejemplo.test/deportes/ribera-derbi?id=42",
+      "source": {
+        "slug": "diario-ejemplo",
+        "name": "Diario Ejemplo",
+        "homepageUrl": "https://diario-ejemplo.test/"
+      },
+      "attribution": {
+        "text": "Fuente: Diario Ejemplo · Ana Ruiz",
+        "licenseName": null,
+        "licenseUrl": null,
+        "modificationsAllowed": false
+      },
+      "teams": [
+        {
+          "id": "be81c411-0b9f-4bdf-8362-83ce6c585e38",
+          "slug": "atletico-ribera",
+          "name": "Atlético Ribera"
+        }
+      ]
+    }
+  ],
+  "nextCursor": "WyIyMDI2LTEyLTE3VDA5OjMwOjAwLjAwMFoiLCI1Mzg1ZWE3OC1hOWE5LTRiYWItYjA3ZS1jMTU0NmEzYWM0MWMiXQ"
+}

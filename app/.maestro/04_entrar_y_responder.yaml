@@ -1,0 +1,42 @@
+# 4 · Entrar → responder en un hilo → ver la respuesta al final del hilo.
+appId: dev.viralsports.viralsports
+tags:
+  - cuenta
+  - foro
+env:
+  SEED_PASSWORD: ${SEED_PASSWORD || 'demo-viralsports-2026'}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: subflows/entrar.yaml
+    env:
+      EMAIL: aficionada@viralsports.test
+      SEED_PASSWORD: ${SEED_PASSWORD}
+- assertVisible: "Hola, AficionadaRoja.*"
+
+- tapOn: "Equipos.*"
+- tapOn: "Atlético Ribera.*"
+- scrollUntilVisible:
+    element: "Foro del equipo.*"
+    direction: DOWN
+- tapOn: "Foro del equipo.*"
+- extendedWaitUntil:
+    visible: "Normas del foro del Ribera.*"
+    timeout: 10000
+# Con sesión ya se puede abrir un hilo nuevo.
+- assertVisible: "Nuevo hilo"
+- tapOn: "Normas del foro del Ribera.*"
+
+# Texto único en cada ejecución (el servidor limita a 1 mensaje cada 10 s).
+- evalScript: ${output.respuesta = 'Respuesta desde Maestro ' + Date.now()}
+# El mensaje se anuncia entero («autor, hace X, texto…»): se busca lo que contiene.
+- evalScript: ${output.respuestaVisible = '.*' + output.respuesta + '.*'}
+- tapOn: "Escribe una respuesta"
+- inputText: ${output.respuesta}
+- tapOn: "Enviar respuesta"
+- extendedWaitUntil:
+    visible: ${output.respuestaVisible}
+    timeout: 10000
+# El autor ve hasta cuándo puede editar o borrar (15 minutos).
+- assertVisible: ".*Puedes editarlo o borrarlo hasta las .*"

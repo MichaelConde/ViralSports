@@ -1,0 +1,51 @@
+{
+  "name": "viralsports-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API propia y worker de ViralSports: noticias, equipos, partidos, foros y medios externos con atribución.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "start": "node --env-file-if-exists=.env dist/src/main.js",
+    "worker": "node --env-file-if-exists=.env dist/src/worker-main.js",
+    "dev:worker": "tsx --env-file-if-exists=.env src/worker-main.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "tsx --env-file-if-exists=.env src/db/migrate-cli.ts",
+    "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "real": "tsx --env-file-if-exists=.env scripts/real-data.ts",
+    "sources:import": "tsx --env-file-if-exists=.env scripts/import-sources.ts",
+    "admin": "tsx --env-file-if-exists=.env scripts/admin.ts",
+    "mock:provider": "tsx scripts/mock-provider.ts",
+    "scan:artifact": "node scripts/scan-artifact.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "fast-xml-parser": "^5.12.1",
+    "fastify": "^5.12.10",
+    "he": "^2.0.0",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "robots-parser": "^3.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/he": "^1.2.3",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

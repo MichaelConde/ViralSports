@@ -1,0 +1,107 @@
+# 5 · La editora del Atlético Ribera publica una noticia, oculta un mensaje del foro y corrige el
+#     marcador. Después, el editor de OTRO equipo (Halcones) no tiene esos botones y la API le rechaza
+#     las mismas acciones con FORBIDDEN_TEAM (scripts/rechazo_otro_editor.js).
+appId: dev.viralsports.viralsports
+tags:
+  - editor
+env:
+  API_ORIGIN: ${API_ORIGIN || 'http://localhost:3000'}
+  SEED_PASSWORD: ${SEED_PASSWORD || 'demo-viralsports-2026'}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: subflows/entrar.yaml
+    env:
+      EMAIL: editora.ribera@viralsports.test
+      SEED_PASSWORD: ${SEED_PASSWORD}
+- assertVisible: ".*Editor de Atlético Ribera.*"
+
+# ── Publicar una noticia propia ──
+- tapOn: "Equipos.*"
+- tapOn: "Atlético Ribera.*"
+- tapOn: "Escribir noticia"
+- assertVisible: "Nueva noticia"
+- evalScript: ${output.titular = 'Crónica de prueba Maestro ' + Date.now()}
+- evalScript: ${output.titularVisible = '.*' + output.titular + '.*'}
+- tapOn: "Titular"
+- inputText: ${output.titular}
+- tapOn: "Entradilla"
+- inputText: "Texto propio de la editora."
+- tapOn: "Texto"
+- inputText: "Escrito con nuestras palabras; si se basa en otro medio, se cita y se enlaza."
+- scrollUntilVisible:
+    element: "Publicar ahora"
+    direction: DOWN
+- tapOn: "Publicar ahora"
+- extendedWaitUntil:
+    visible: ${output.titularVisible}
+    timeout: 10000
+- assertVisible: "Por EditoraRibera.*"
+- back
+
+# ── Ocultar un mensaje del foro de su equipo ──
+- scrollUntilVisible:
+    element: "Foro del equipo.*"
+    direction: DOWN
+- tapOn: "Foro del equipo.*"
+- tapOn: "Normas del foro del Ribera.*"
+- extendedWaitUntil:
+    visible: ".*Vamos Ribera.*"
+    timeout: 10000
+# Menú del primer mensaje de la aficionada (el de la semilla).
+- tapOn:
+    text: "Acciones del mensaje de AficionadaRoja"
+    index: 0
+- tapOn: "Ocultar"
+- extendedWaitUntil:
+    visible: ".*Oculto por moderación\\. Solo lo ven los editores\\..*"
+    timeout: 10000
+- back
+- back
+
+# ── Corregir el marcador del partido en directo ──
+- scrollUntilVisible:
+    element: "Atlético Ribera \\d+, Montaña CF \\d+\\. En directo.*"
+    direction: UP
+- tapOn: "Atlético Ribera \\d+, Montaña CF \\d+\\. En directo.*"
+- tapOn: "Corregir marcador"
+- tapOn: "Tanteo de Ribera"
+- eraseText: 5
+- inputText: "3"
+- tapOn: "Guardar"
+- extendedWaitUntil:
+    visible: "Marcador actualizado"
+    timeout: 10000
+- assertVisible: "Atlético Ribera 3, Montaña CF \\d+\\..*"
+- back
+- back
+
+# ── El editor de otro equipo no puede ──
+- tapOn: "Cuenta.*"
+- scrollUntilVisible:
+    element: "Salir"
+    direction: DOWN
+- tapOn: "Salir"
+- assertVisible: "Has salido de tu cuenta."
+- runFlow:
+    file: subflows/entrar.yaml
+    env:
+      EMAIL: editor.halcones@viralsports.test
+      SEED_PASSWORD: ${SEED_PASSWORD}
+- assertVisible: ".*Editor de Halcones de Austin.*"
+- tapOn: "Equipos.*"
+- tapOn: "Atlético Ribera.*"
+- extendedWaitUntil:
+    visible: "Próximos partidos"
+    timeout: 10000
+- assertNotVisible: "Escribir noticia"
+- tapOn: "Atlético Ribera \\d+, Montaña CF \\d+\\. En directo.*"
+- assertVisible: ".*Actualización en directo.*"
+- assertNotVisible: "Corregir marcador"
+# Y si lo intenta por la API, el servidor lo rechaza.
+- runScript:
+    file: scripts/rechazo_otro_editor.js
+    env:
+      API_ORIGIN: ${API_ORIGIN}
+      SEED_PASSWORD: ${SEED_PASSWORD}

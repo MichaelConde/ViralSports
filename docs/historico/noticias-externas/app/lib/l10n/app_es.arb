@@ -1,0 +1,30 @@
+{
+  "@@locale": "es",
+
+  "externalBadge": "Medio externo",
+  "@externalBadge": { "description": "Etiqueta que distingue una noticia de otro medio de una noticia propia." },
+
+  "externalReadOn": "Leer en {source}",
+  "@externalReadOn": { "placeholders": { "source": { "type": "String" } } },
+
+  "externalReadFullOn": "Leer la nota completa en {source}",
+  "@externalReadFullOn": { "placeholders": { "source": { "type": "String" } } },
+
+  "externalAttributionSemantics": "Fuente de la noticia: {attribution}",
+  "@externalAttributionSemantics": { "placeholders": { "attribution": { "type": "String" } } },
+
+  "externalPublishedAt": "Publicado el {date}",
+  "@externalPublishedAt": { "placeholders": { "date": { "type": "DateTime", "format": "yMMMMd" } } },
+
+  "externalOriginalLanguage": "Texto original en {language, select, en{inglés} pt{portugués} fr{francés} it{italiano} de{alemán} other{otro idioma}}. No se traduce para respetar los derechos del medio.",
+  "@externalOriginalLanguage": { "placeholders": { "language": { "type": "String" } } },
+
+  "externalExcerptNotice": "Esto es un extracto. La nota completa está en {source}.",
+  "@externalExcerptNotice": { "placeholders": { "source": { "type": "String" } } },
+
+  "externalLinkOnlyNotice": "{source} solo permite mostrar el titular. Lee la nota en su web.",
+  "@externalLinkOnlyNotice": { "placeholders": { "source": { "type": "String" } } },
+
+  "externalOpenError": "No se pudo abrir la nota original. Inténtalo de nuevo.",
+  "@externalOpenError": { "description": "Error al abrir el enlace del medio." }
+}

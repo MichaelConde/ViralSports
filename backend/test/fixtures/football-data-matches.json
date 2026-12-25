@@ -1,0 +1,53 @@
+{
+  "filters": { "dateFrom": "2026-12-17", "dateTo": "2026-12-18", "permission": "TIER_ONE", "competitions": "PD" },
+  "resultSet": { "count": 3, "competitions": "PD", "first": "2026-12-17", "last": "2026-12-17", "played": 1 },
+  "matches": [
+    {
+      "area": { "id": 2224, "name": "Spain", "code": "ESP" },
+      "competition": { "id": 2014, "name": "Primera Division", "code": "PD", "type": "LEAGUE" },
+      "season": { "id": 2400, "startDate": "2026-08-15", "endDate": "2027-05-23", "currentMatchday": 17 },
+      "id": 900001,
+      "utcDate": "2026-12-17T17:30:00Z",
+      "status": "IN_PLAY",
+      "minute": 67,
+      "injuryTime": null,
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "group": null,
+      "lastUpdated": "2026-12-17T18:38:10Z",
+      "homeTeam": { "id": 501, "name": "Club Atlético Ribera", "shortName": "At. Ribera", "tla": "ATR", "crest": "https://example.invalid/501.png" },
+      "awayTeam": { "id": 502, "name": "Real Sociedad Montaña", "shortName": "Montaña", "tla": "MON", "crest": "https://example.invalid/502.png" },
+      "score": {
+        "winner": null,
+        "duration": "REGULAR",
+        "fullTime": { "home": 2, "away": 1 },
+        "halfTime": { "home": 1, "away": 1 }
+      },
+      "goals": [
+        { "minute": 12, "injuryTime": null, "type": "REGULAR", "team": { "id": 501 }, "scorer": { "id": 1, "name": "J. Pérez" } },
+        { "minute": 40, "injuryTime": null, "type": "PENALTY", "team": { "id": 502 }, "scorer": { "id": 2, "name": "L. Gómez" } },
+        { "minute": 61, "injuryTime": null, "type": "OWN", "team": { "id": 501 }, "scorer": { "id": 3, "name": "R. Díaz" } }
+      ],
+      "odds": { "msg": "Activate Odds-Package in User-Panel to retrieve odds." },
+      "referees": []
+    },
+    {
+      "competition": { "id": 2014, "name": "Primera Division", "code": "PD", "type": "LEAGUE" },
+      "id": 900002,
+      "utcDate": "2026-12-17T20:00:00Z",
+      "status": "TIMED",
+      "homeTeam": { "id": 503, "name": "CD Costa Brava", "shortName": "Costa Brava", "tla": "CBR" },
+      "awayTeam": { "id": 504, "name": "UD Llanura", "shortName": "Llanura", "tla": "LLA" },
+      "score": { "winner": null, "duration": "REGULAR", "fullTime": { "home": null, "away": null }, "halfTime": { "home": null, "away": null } }
+    },
+    {
+      "competition": { "id": 2014, "name": "Primera Division", "code": "PD", "type": "LEAGUE" },
+      "id": 900003,
+      "utcDate": "2026-12-17T15:15:00Z",
+      "status": "PAUSED",
+      "homeTeam": { "id": 505, "name": "SD Valle Alto", "shortName": "Valle Alto", "tla": "VAL" },
+      "awayTeam": { "id": 506, "name": "CF Puerto Sur", "shortName": "Puerto Sur", "tla": "PSU" },
+      "score": { "winner": null, "duration": "REGULAR", "fullTime": { "home": 0, "away": 0 }, "halfTime": { "home": 0, "away": 0 } }
+    }
+  ]
+}

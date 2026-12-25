@@ -1,0 +1,25 @@
+# Claves y configuración local (la plantilla sí se sube: backend/.env.example)
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilados
+node_modules/
+dist/
+coverage/
+
+# Datos locales: bases PGlite, archivos subidos y registros
+backend/.data/
+backend/uploads/
+*.log
+
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ajustes locales de Claude Code
+.claude/

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Blog de Baloncesto de Ejemplo</title>
+  <id>urn:uuid:feed-ejemplo</id>
+  <updated>2026-12-17T10:00:00Z</updated>
+  <entry>
+    <title type="html">Halcones de Austin &amp;amp; su racha</title>
+    <link rel="alternate" href="https://blog.example/halcones-racha"/>
+    <id>urn:uuid:entrada-1</id>
+    <published>2026-12-17T09:30:00Z</published>
+    <updated>2026-12-17T09:45:00Z</updated>
+    <author><name>Equipo del blog</name></author>
+    <summary>Seis victorias seguidas para los Halcones.</summary>
+  </entry>
+</feed>

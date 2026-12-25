@@ -1,0 +1,13 @@
+# Recorridos Maestro de ViralSports (los 5 del documento de arquitectura).
+# Cómo prepararlos y ejecutarlos: .maestro/README.md
+flows:
+  - "*"
+
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 01_inicio_equipo_noticia
+    - 02_resultados_partido_en_vivo
+    - 03_foro_sin_cuenta
+    - 04_entrar_y_responder
+    - 05_editor_publica_modera_corrige

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenido inventado para pruebas de contrato. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es-ES">
+  <title>Revista Ejemplo</title>
+  <id>urn:uuid:revista-ejemplo</id>
+  <updated>2026-12-17T10:00:00Z</updated>
+  <entry>
+    <title type="html">Montaña &amp;amp; Ribera empatan</title>
+    <link rel="alternate" href="https://revista-ejemplo.test/n/empate#comentarios"/>
+    <link rel="enclosure" type="image/png" href="https://revista-ejemplo.test/i/empate.png"/>
+    <id>tag:revista-ejemplo.test,2026:empate</id>
+    <published>2026-12-17T10:00:00Z</published>
+    <updated>2026-12-17T10:05:00Z</updated>
+    <author><name>Marta Gil</name></author>
+    <summary type="html">&lt;p&gt;Reparto de puntos en un partido con pocas ocasiones.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Entrada sin fecha</title>
+    <link href="https://revista-ejemplo.test/n/sin-fecha"/>
+    <id>tag:revista-ejemplo.test,2026:sin-fecha</id>
+    <summary>Texto breve.</summary>
+  </entry>
+</feed>

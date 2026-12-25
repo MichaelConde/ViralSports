@@ -1,0 +1,27 @@
+# Subflujo: entrar desde la pestaña Cuenta con una cuenta de la semilla.
+# Recibe EMAIL y SEED_PASSWORD. Termina en la pestaña Cuenta con «Hola, {nombre}».
+appId: dev.viralsports.viralsports
+---
+- tapOn: "Cuenta.*"
+- tapOn: "Entrar"
+- tapOn: "Correo electrónico"
+- inputText: ${EMAIL}
+- tapOn: "Contraseña"
+- inputText: ${SEED_PASSWORD}
+# El título de la pantalla también dice «Entrar»: se pulsa el botón, que está debajo de la contraseña.
+- tapOn:
+    text: "Entrar"
+    below:
+      text: "Contraseña"
+- extendedWaitUntil:
+    visible: "Hola, .*"
+    timeout: 10000
+# En un teléfono con cuenta de Google aparece encima «¿Guardar contraseña en Google?» y tapa la barra de
+# pestañas. Se cierra con «atrás»: ni «Guardar» ni «Nunca», para no decidir nada en la cuenta de Google de
+# quien presta el teléfono. El emulador no lo muestra.
+- runFlow:
+    when:
+      visible: ".*¿Guardar .*Google.*"
+    commands:
+      - back
+- assertNotVisible: ".*¿Guardar .*Google.*"

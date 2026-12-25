@@ -1,0 +1,96 @@
+# ViralSports: Postgres 17 + API + worker (+ proveedor simulado en el perfil «ensayo»).
+#
+#   Uso normal (configuración en backend/.env, copiada de backend/.env.example):
+#     docker compose up --build
+#     docker compose run --rm api node dist/scripts/seed.js      # datos de demostración (no en producción)
+#
+#   Ensayo sin cupo ni claves reales (marcadores y feed ficticios, ver backend/ensayo.env):
+#     PowerShell: $env:VIRALSPORTS_ENV_FILE = "./backend/ensayo.env"
+#     docker compose --profile ensayo up --build
+#     docker compose --profile ensayo run --rm api node dist/scripts/seed.js
+#
+# Las claves (FOOTBALL_DATA_TOKEN, GUARDIAN_API_KEY, SMTP_URL…) solo viven en el archivo de entorno,
+# nunca en este archivo ni en la imagen (RNF-08). Aquí solo va lo que depende de la topología de Docker.
+# Producción: NODE_ENV=production exige Postgres, MAIL_TRANSPORT=smtp + SMTP_URL, un NEWS_USER_AGENT con
+# URL real y WORKER_TICK_SECONDS >= 60 (backend/src/config.ts); la API no arranca si falta algo.
+
+name: viralsports
+
+x-backend: &backend
+  build: ./backend
+  image: viralsports-backend:local
+  restart: unless-stopped
+  env_file:
+    - path: ${VIRALSPORTS_ENV_FILE:-./backend/.env}
+      required: false
+  environment: &backend-env
+    # Lo de backend/.env que apunte a PGlite o a rutas locales no sirve dentro del contenedor:
+    DATABASE_URL: postgres://viralsports:${POSTGRES_PASSWORD:-viralsports-local}@db:5432/viralsports
+    UPLOAD_DIR: /app/uploads
+    HOST: 0.0.0.0
+    PORT: "3000"
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: viralsports
+      POSTGRES_USER: viralsports
+      # Valor de desarrollo; en un servidor define POSTGRES_PASSWORD (sin caracteres que haya que
+      # escapar en una URL) en el entorno o en un .env junto a este archivo.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-viralsports-local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U viralsports -d viralsports"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Sin puertos publicados: solo la API y el worker hablan con la base.
+
+  api:
+    <<: *backend
+    command: ["node", "dist/src/main.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      # La imagen slim no trae curl: se usa el fetch de Node.
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/v1/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  worker:
+    <<: *backend
+    command: ["node", "dist/src/worker-main.js"]
+    # Espera a la API sana: así las migraciones las aplica un solo proceso.
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  mock-provider:
+    <<: *backend
+    profiles: ["ensayo"]
+    restart: "no"
+    command: ["node", "dist/scripts/mock-provider.js"]
+    environment:
+      MOCK_PROVIDER_PORT: "4010"
+    ports:
+      - "127.0.0.1:4010:4010"
+
+volumes:
+  pgdata:
+  uploads:

@@ -1,0 +1,32 @@
+# 3 · Foro sin cuenta: se lee todo, pero no se puede publicar ni responder (RF-12, RF-13, RF-19).
+appId: dev.viralsports.viralsports
+tags:
+  - foro
+---
+- launchApp:
+    clearState: true
+- tapOn: "Equipos.*"
+- tapOn: "Atlético Ribera.*"
+- scrollUntilVisible:
+    element: "Foro del equipo.*"
+    direction: DOWN
+- tapOn: "Foro del equipo.*"
+- extendedWaitUntil:
+    visible: "Normas del foro del Ribera.*"
+    timeout: 10000
+- assertVisible: "Entra para publicar"
+- assertNotVisible: "Nuevo hilo"
+
+- tapOn: "Normas del foro del Ribera.*"
+- extendedWaitUntil:
+    # Cada mensaje se anuncia entero: «autor, hace X, texto».
+    visible: ".*Respeto ante todo.*"
+    timeout: 10000
+- assertVisible: ".*Vamos Ribera.*"
+- assertVisible: "Entra para responder"
+- assertNotVisible: "Escribe una respuesta"
+
+# Al intentar responder se pide entrar, y luego se vuelve al hilo.
+- tapOn: "Entra para responder"
+- assertVisible: "Correo electrónico"
+- assertVisible: "Contraseña"

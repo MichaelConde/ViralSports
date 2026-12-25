@@ -1,0 +1,38 @@
+{
+  "response": {
+    "status": "ok",
+    "userTier": "developer",
+    "total": 2,
+    "startIndex": 1,
+    "pageSize": 2,
+    "currentPage": 1,
+    "pages": 1,
+    "orderBy": "newest",
+    "results": [
+      {
+        "id": "sport/2026/dec/17/ejemplo-uno",
+        "type": "article",
+        "sectionId": "sport",
+        "webPublicationDate": "2026-12-17T08:00:00Z",
+        "webTitle": "Synthetic headline about Atletico Ribera",
+        "webUrl": "https://www.theguardian.com/sport/2026/dec/17/ejemplo-uno",
+        "apiUrl": "https://content.guardianapis.com/sport/2026/dec/17/ejemplo-uno",
+        "fields": {
+          "trailText": "<strong>Synthetic</strong> trail text used only in tests.",
+          "byline": "Jane Example",
+          "bodyText": "Synthetic body text used only in tests."
+        }
+      },
+      {
+        "id": "sport/2026/dec/16/ejemplo-dos",
+        "type": "article",
+        "sectionId": "sport",
+        "webPublicationDate": "2026-12-16T20:00:00Z",
+        "webTitle": "Second synthetic headline",
+        "webUrl": "https://www.theguardian.com/sport/2026/dec/16/ejemplo-dos",
+        "apiUrl": "https://content.guardianapis.com/sport/2026/dec/16/ejemplo-dos",
+        "fields": { "trailText": "Another synthetic trail." }
+      }
+    ]
+  }
+}
