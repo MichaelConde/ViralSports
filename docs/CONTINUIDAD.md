@@ -512,7 +512,7 @@ En Bash: `export PATH="/c/Users/micha/develop/flutter/bin:$PATH"`; en PowerShell
      ejemplo: la portada carga. El arranque en debug es lento (7,4 s el segundo); no sirve para medir RNF-03.
    - **Para verla con datos:** backend encendido, cable USB y `adb -s <serie> reverse tcp:3000 tcp:3000` (se pierde al desconectar
      o con `apagar.cmd`). Sin eso, la app abre pero no carga nada nuevo. Las ligas nuevas llegan del servidor, no del APK.
-   - **Git:** repo en la raíz, rama `main`, remoto `github.com/MichaelConde/ViralSports`, creado **privado**; hacerlo público lo decide el
+   - **Git:** repo en la raíz, rama `main`, remoto `github.com/MichaelConde/ViralSports`, **público** desde el 25-12 por decisión del
      autor. Los commits usan el correo noreply de GitHub (ajuste local del repo). `.gitignore` deja fuera `.env`, `backend/.data`,
      `uploads` y compilados; antes de subir se comprobó que la clave no está en ningún archivo incluido.
 
